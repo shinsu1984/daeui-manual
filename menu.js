@@ -20,6 +20,10 @@ var extra={
 };
 for(var k in extra)if(!D.icons[k])D.icons[k]=extra[k];
 
+/* 다른 페이지 안에 들어 있을 때: 구글 문서는 새 탭으로 열기 */
+/*__framed*/
+if(window.top!==window){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&/^https?:/.test(a.href)){a.target='_blank';a.rel='noopener';}},true);}
+
 /* ---------- 읽기: 캐시 → 최신 ---------- */
 function apply(d){ if(d&&d.ok&&d.cats&&d.items&&d.cats.length)D.set(d.cats,d.items); }
 var cached=ls(CK); if(cached)apply(cached);
