@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>대의초등학교 학교 사용 설명서</title>
+<meta name="description" content="대의초등학교 교직원 전용 학교 사용 설명서. 학사일정, 주간계획, 업무분장, 비상연락망 등 학교 자료를 한곳에서 찾아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="대의초등학교">
+<meta property="og:title" content="대의초등학교 학교 사용 설명서">
+<meta property="og:description" content="학사일정 · 주간계획 · 업무분장 · 비상연락망 등 학교 자료 모음 (교직원 전용)">
+<meta property="og:url" content="https://shinsu1984.github.io/daeui-manual/">
+<meta property="og:image" content="https://shinsu1984.github.io/daeui-manual/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="대의초 설명서">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--chip:#F3F4F6;--ink:#191B1F;--sub:#6B7177;--line:#E8EAED;--brand:#3B6CF0;--brand-t:#2F5AD6;--hero:#3B6CF0;--shadow:0 1px 3px rgba(20,24,30,.06);--s1:#FFE4DB;--k1:#E14F2C;--s2:#E2E8FF;--k2:#4364D2;--s3:#F4E4F8;--k3:#9645AB;--s4:#D8F1EB;--k4:#1F8A79;--s5:#FFF0C4;--k5:#A86F00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111113;--card:#1C1C1F;--chip:#26262A;--ink:#F3F3F4;--sub:#A0A4AB;--line:#2D2D31;--brand:#7C9CFF;--brand-t:#9DB4FF;--hero:#2E4FB8;--shadow:none;--s1:#4A2820;--k1:#FF9475;--s2:#25305A;--k2:#A3B6FF;--s3:#40284A;--k3:#E6A8F4;--s4:#16423B;--k4:#74DBC8;--s5:#4A3B12;--k5:#F5C85A}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111113;--card:#1C1C1F;--chip:#26262A;--ink:#F3F3F4;--sub:#A0A4AB;--line:#2D2D31;--brand:#7C9CFF;--brand-t:#9DB4FF;--hero:#2E4FB8;--shadow:none;--s1:#4A2820;--k1:#FF9475;--s2:#25305A;--k2:#A3B6FF;--s3:#40284A;--k3:#E6A8F4;--s4:#16423B;--k4:#74DBC8;--s5:#4A3B12;--k5:#F5C85A}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}svg.i.fill{fill:currentColor}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+[hidden]{display:none!important}
+.c1{--s:var(--s1);--k:var(--k1)}.c2{--s:var(--s2);--k:var(--k2)}.c3{--s:var(--s3);--k:var(--k3)}.c4{--s:var(--s4);--k:var(--k4)}.c5{--s:var(--s5);--k:var(--k5)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== 잠금 화면 ===== -->
+<style>
+.lock{position:fixed;inset:0;z-index:30;background:var(--hero);color:#fff;display:flex;flex-direction:column;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+.lock .blob{position:fixed;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.lk{margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.4vh,22px);text-align:center;position:relative}
+.lk .logo{width:clamp(70px,11vh,88px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.lk .logo img{width:80%}
+.lk h1{font-size:clamp(26px,7vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.03em;margin:0}
+.lk p{margin:4px 0 0;font-size:15px;opacity:.9}
+.dots{display:flex;gap:16px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;transition:background .12s}
+.dots i.on{background:#fff}
+.lk .err{min-height:22px;font-size:14.5px;font-weight:600}
+.pad{--kb:clamp(58px,9.2vh,74px);display:grid;grid-template-columns:repeat(3,var(--kb));gap:clamp(10px,1.6vh,16px) 22px}
+.pad button{width:var(--kb);height:var(--kb);border-radius:50%;background:rgba(255,255,255,.17);font-size:28px;font-weight:600;color:#fff;display:grid;place-items:center}
+.pad button:active{background:rgba(255,255,255,.34)}
+.pad .fn{background:none}
+.remember{display:flex;align-items:center;gap:8px;font-size:14.5px;min-height:44px;cursor:pointer}
+.remember input{width:20px;height:20px;margin:0;accent-color:#2B2320}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+</style>
+<div class="lock" id="lock">
+  <span class="blob" style="width:320px;height:320px;top:-130px;right:-120px"></span>
+  <span class="blob" style="width:240px;height:240px;bottom:-100px;left:-90px"></span>
+  <div class="lk" id="lk">
+    <div class="logo"><img src="logo.png" alt="대의초등학교 교표"></div>
+    <div><h1>학교 사용 설명서</h1><p>대의초등학교 교직원 전용</p></div>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="err" id="err" role="alert">비밀번호 4자리를 눌러 주세요</div>
+    <div class="pad" id="pad">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <span></span><button type="button" data-k="0">0</button><button type="button" class="fn" data-k="del" aria-label="한 글자 지우기"><span data-i="back"></span></button>
+    </div>
+    <label class="remember"><input type="checkbox" id="remember"> 이 기기에서 잠금 해제 기억하기</label>
+  </div>
+</div>
+
+<div id="app" hidden>
+
+<!-- ===== 홈 ===== -->
+<style>
+.top{padding:calc(env(safe-area-inset-top) + 18px) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.top-in{max-width:600px;margin:0 auto}
+.brandrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--sub)}
+.brandrow .lg{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;flex:none}
+.brandrow .lg img{width:30px}
+.today{margin:32px 0 0;color:var(--sub);font-size:15px;font-weight:500}
+.top h1{font-size:clamp(21px,7vw,32px);white-space:nowrap;line-height:1.3;font-weight:800;letter-spacing:-.035em;margin:6px 0 0}
+.sbtn{margin-top:24px;display:flex;align-items:center;gap:10px;width:100%;height:54px;padding:0 20px;border-radius:27px;background:var(--chip);color:var(--sub);font-size:16px;text-align:left}
+.sbtn .i{color:var(--ink)}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 32px max(20px,env(safe-area-inset-left))}
+.week{margin-top:28px;background:var(--hero);color:#fff;border-radius:28px;padding:22px 18px 18px}
+.wk-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 4px}
+.wk-head span{background:rgba(255,255,255,.22);font-weight:700;font-size:13.5px;padding:3px 11px;border-radius:99px}
+.wk-head b{font-size:18px;font-weight:700}
+.wk-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.wb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:96px;padding:12px 6px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:15px;text-align:center;line-height:1.25}
+.wb .i{width:28px;height:28px}
+.wb:first-child{background:#fff;color:#2F5AD6}
+.wb:active,.qt:active,.cat:active,.go:active{transform:scale(.97)}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin:44px 0 16px}
+.sec-h h2{font-size:20px;font-weight:800;margin:0;letter-spacing:-.025em}
+.sec-h a{font-size:14.5px;color:var(--sub);font-weight:500;padding:10px 0 10px 12px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 8px}
+.qt{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;font-size:13.5px;font-weight:500;line-height:1.3;transition:transform .1s}
+.ic{display:grid;place-items:center;background:var(--s,var(--chip));color:var(--k,var(--ink));flex:none}
+.qt .ic{width:60px;height:60px;border-radius:50%}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{display:flex;align-items:center;gap:12px;width:100%;padding:16px 14px;border-radius:20px;background:var(--s,var(--chip));text-align:left;transition:transform .1s}
+.cat .ic{width:42px;height:42px;border-radius:50%;background:var(--card)}
+.cat b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}
+.cat small{display:block;font-size:13px;color:var(--sub)}
+.cat.all{background:var(--ink);color:var(--bg)}.cat.all small{color:inherit;opacity:.7}.cat.all .ic{background:var(--brand);color:#fff}
+.list{background:var(--card);border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.row{display:flex;align-items:center;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.go{flex:1;display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 4px 12px 16px;text-align:left;transition:transform .1s}
+.go .ic{width:44px;height:44px;border-radius:50%}
+.tx{flex:1}
+.tx b{display:block;font-size:16px;font-weight:700;line-height:1.35}
+.tx small{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;background:var(--chip);color:var(--sub);font-size:12.5px;font-weight:600;vertical-align:1px}
+.star,.mini{width:46px;height:52px;display:grid;place-items:center;color:#B5BAC0;flex:none}
+.star[aria-pressed=true]{color:#F2A900}
+.mini{color:var(--sub)}
+.star:last-child{margin-right:6px}
+.mini:disabled{opacity:.3;cursor:default}
+.empty{background:var(--chip);border-radius:20px;padding:26px 20px;text-align:center;color:var(--sub);font-size:15px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.warn{display:flex;gap:8px;align-items:flex-start;color:var(--sub);font-size:13px;line-height:1.55;margin:44px 2px 6px}
+.warn .i{color:#D2321C;width:20px;height:20px;margin-top:1px}
+</style>
+<section class="view" id="v-home">
+  <header class="top">
+    <div class="top-in">
+      <div class="brandrow"><span class="lg"><img src="logo.png" alt=""></span>대의초등학교 · 학교 사용 설명서</div>
+      <p class="today" id="today"></p>
+      <h1>찾으시는 자료가 있으신가요?</h1>
+      <button type="button" class="sbtn" id="homeSearch"><span data-i="search"></span>메뉴 검색</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <section class="week" aria-labelledby="wkRange">
+      <div class="wk-head"><span id="wkLabel">이번 주</span><b id="wkRange"></b></div>
+      <div class="wk-btns" id="wkBtns"></div>
+    </section>
+
+    <div class="sec-h"><h2>자주 쓰는 메뉴</h2><a href="#fav">순서 바꾸기</a></div>
+    <div class="quick" id="quick"></div>
+
+    <div class="sec-h"><h2>분류별로 찾기</h2></div>
+    <div class="cats" id="cats"></div>
+
+    <div class="sec-h"><h2>최근 열어본 메뉴</h2></div>
+    <div id="recent"></div>
+
+    <p class="warn"><span data-i="warn"></span><span>포함된 개인정보와 기관정보 사적 이용 시 관련 법령에 의거 처벌 받으실 수 있으니 유념하시기 바랍니다.</span></p>
+  </div>
+</section>
+
+<!-- ===== 전체 메뉴 / 즐겨찾기 / 더보기 공통 상단 ===== -->
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 18px) max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}
+.bar-in{max-width:600px;margin:0 auto}
+.vt{font-size:28px;font-weight:800;margin:0;letter-spacing:-.035em;line-height:1.25}
+.vsub{margin:6px 0 0;color:var(--sub);font-size:14.5px}
+.search{display:flex;align-items:center;gap:8px;height:52px;margin-top:14px;padding:0 6px 0 18px;border-radius:26px;background:var(--chip)}
+.search:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.search .i{color:var(--ink)}
+.search input{flex:1;height:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--sub)}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{width:40px;height:40px;display:grid;place-items:center;color:var(--sub)}
+.chips{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:42px;padding:0 17px;border-radius:21px;background:var(--chip);font-size:15px;font-weight:600;color:var(--sub)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gh{display:flex;align-items:baseline;gap:8px;margin:32px 2px 14px;font-size:18px;font-weight:800;letter-spacing:-.025em}
+.gh i{width:10px;height:10px;border-radius:50%;background:var(--k);align-self:center;flex:none}
+.gh small{color:var(--sub);font-weight:600;font-size:14px}
+.card{background:var(--card);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);padding:22px 20px;margin-top:16px}
+.card h2{font-size:18px;font-weight:800;margin:0 0 4px;letter-spacing:-.025em}
+.card p,.card li{font-size:15px;color:var(--sub)}
+.card p{margin:0}
+.os{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.os div{background:var(--chip);border-radius:18px;padding:16px}
+.os b{font-size:15.5px}
+.os ol,.card ul{margin:8px 0 0;padding-left:20px}
+.os li,.card ul li{margin:3px 0}
+.act .go{min-height:64px}
+.ver{text-align:center;color:var(--sub);font-size:13px;margin:10px 0 0}
+</style>
+<section class="view" id="v-all" hidden>
+  <div class="bar"><div class="bar-in">
+    <h1 class="vt">전체 메뉴</h1>
+    <label class="search" for="q"><span data-i="search"></span><input id="q" type="search" placeholder="메뉴 검색 (예: 주간, ㅂㅅㅇㄹㅁ)" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" hidden aria-label="검색어 지우기"><span data-i="x"></span></button></label>
+    <div class="chips" id="chips" role="group" aria-label="분류"></div>
+  </div></div>
+  <div class="wrap" id="allList"></div>
+</section>
+
+<section class="view" id="v-fav" hidden>
+  <div class="bar"><div class="bar-in">
+    <h1 class="vt">즐겨찾기</h1>
+    <p class="vsub">위에서부터 8개가 홈 화면 ‘자주 쓰는 메뉴’에 나와요.</p>
+  </div></div>
+  <div class="wrap"><div id="favList" style="margin-top:16px"></div></div>
+</section>
+
+<section class="view" id="v-more" hidden>
+  <div class="bar"><div class="bar-in"><h1 class="vt">더보기</h1></div></div>
+  <div class="wrap">
+    <div class="card">
+      <h2>휴대폰 홈 화면에 앱처럼 두기</h2>
+      <p>한 번 추가해 두면 앱 아이콘처럼 바로 열려요.</p>
+      <div class="os">
+        <div><b>아이폰 (Safari)</b><ol><li>화면 아래 공유 버튼 누르기</li><li>‘홈 화면에 추가’ 고르기</li><li>오른쪽 위 ‘추가’ 누르기</li></ol></div>
+        <div><b>안드로이드 (Chrome)</b><ol><li>오른쪽 위 ⋮ 메뉴 누르기</li><li>‘홈 화면에 추가’ 고르기</li><li>‘추가’ 누르기</li></ol></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>링크가 열리지 않을 때</h2>
+      <ul>
+        <li>학교 구글 계정으로 로그인되어 있는지 확인해 주세요.</li>
+        <li>‘액세스 권한 필요’가 뜨면 권한을 요청한 뒤 담당 선생님의 승인을 기다려 주세요.</li>
+        <li>‘준비 중’ 표시가 있는 메뉴는 아직 링크가 연결되지 않은 항목이에요.</li>
+      </ul>
+    </div>
+    <div class="list act" style="margin-top:16px">
+      <div class="row"><button type="button" class="go" id="relock"><span class="ic"><span data-i="lock"></span></span><span class="tx"><b>잠금 다시 걸기</b><small>다음에 열 때 비밀번호를 다시 물어요</small></span></button></div>
+      <div class="row"><button type="button" class="go" id="clearRecent"><span class="ic"><span data-i="trash"></span></span><span class="tx"><b>최근 기록 지우기</b><small>이 기기에 남은 열어본 기록만 지워요</small></span></button></div>
+      <div class="row"><button type="button" class="go" id="resetFav"><span class="ic"><span data-i="reset"></span></span><span class="tx"><b>즐겨찾기 처음 상태로</b><small>기본 8개 메뉴로 되돌려요</small></span></button></div>
+    </div>
+    <p class="warn"><span data-i="warn"></span><span>포함된 개인정보와 기관정보 사적 이용 시 관련 법령에 의거 처벌 받으실 수 있으니 유념하시기 바랍니다.</span></p>
+    <p class="ver">대의초등학교 학교 사용 설명서 · 2026 모바일 리뉴얼 시안</p>
+  </div>
+</section>
+
+<!-- ===== 하단 탭바 / 토스트 ===== -->
+<style>
+#app{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.tabs{background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+.tabs a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:12.5px;font-weight:500;color:var(--sub)}
+.tabs a[aria-current=page]{color:var(--brand-t);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:20;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#2B2320;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;width:max-content;max-width:calc(100% - 32px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<style>
+@media (min-width:900px){
+.top-in,.bar-in{max-width:920px}
+.wrap{max-width:960px}
+.top h1{font-size:38px}
+.week{padding:26px 24px 24px}
+.wb{min-height:112px;font-size:16px}
+.quick{grid-template-columns:repeat(8,minmax(0,1fr))}
+.cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#allList .list,#recent .list{display:grid;grid-template-columns:1fr 1fr}
+#allList .row:nth-child(2),#recent .row:nth-child(2){border-top:0}
+#allList .row:nth-child(even),#recent .row:nth-child(even){box-shadow:inset 1px 0 0 var(--line)}
+.os{grid-template-columns:1fr 1fr}
+.tabs{left:50%;right:auto;transform:translateX(-50%);width:520px;bottom:18px;border:1px solid var(--line);border-radius:30px;box-shadow:0 10px 30px rgba(20,24,30,.14);padding-bottom:0}
+.tabs a{padding:10px 0 9px}
+.toast{bottom:100px}
+}
+</style>
+<nav class="tabs" aria-label="주요 메뉴">
+  <a href="#home" data-v="home"><span data-i="home"></span>홈</a>
+  <a href="#all" data-v="all"><span data-i="apps"></span>전체 메뉴</a>
+  <a href="#fav" data-v="fav"><span data-i="star"></span>즐겨찾기</a>
+  <a href="#more" data-v="more"><span data-i="menu"></span>더보기</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+{
+/* ---------- 메뉴 데이터 ----------
+   링크를 바꾸거나 추가할 때는 이 목록만 고치면 됩니다.
+   u: 링크 주소 (비워 두면 '준비 중'으로 표시)
+   d: 한 줄 설명 (예시 문구 — 학교 상황에 맞게 고쳐 쓰세요)
+   k: 검색용 낱말 (띄어쓰기로 구분) */
+const CATS=[
+  {id:'plan', n:'일정·시간표',   c:1, ic:'cal'},
+  {id:'work', n:'업무·규정',     c:2, ic:'clip'},
+  {id:'admin',n:'행정·복무',     c:3, ic:'coins'},
+  {id:'place',n:'시설·현황',    c:4, ic:'school'},
+  {id:'safe', n:'안전·차량',     c:5, ic:'shield'}
+];
+const ITEMS=[
+  {id:'weekly',    cat:'plan', ic:'calWeek',  n:'주간계획',        d:'이번 주 일정과 전달 사항', k:'주간 이번주', u:'https://docs.google.com/spreadsheets/d/1rgqAlAJ-gZljRTD47Rrk2xKCnEQLO3pbBX4rZV6xdhA/edit?usp=drive_link'},
+  {id:'monthly',   cat:'plan', ic:'calMonth', n:'월중계획',        d:'이달의 행사와 업무 일정', k:'월간 이번달', u:'https://docs.google.com/spreadsheets/d/1SxIh5SAYHx1GA5n3tBJ7tKDu-2X5DpJmLoyCCuaRKzY/edit?usp=sharing'},
+  {id:'calendar',  cat:'plan', ic:'calCheck', n:'학사일정',        d:'연간 행사·방학·개학 일정', k:'연간 행사 방학 개학', u:'https://docs.google.com/spreadsheets/d/1fyPAimQRxx2ZB5N3zpaIn_-zXWphys8hCQ3L_cR_Sgo/edit?usp=drive_link'},
+  {id:'timetable', cat:'plan', ic:'grid',     n:'전체시간표',      d:'학년·반별 수업 시간표', k:'시간표 수업 교과', u:'https://docs.google.com/spreadsheets/d/1MwFP0SbUUP9-lnlAVyFy8rB4LnRuASzOYLS45ZbklEk/edit?usp=drive_link'},
+  {id:'daily',     cat:'plan', ic:'clock',    n:'일과시간표',        d:'수업 시작·쉬는 시간', k:'일과시간표 일과 시정 종 쉬는시간 점심', u:'https://docs.google.com/spreadsheets/d/1eKExr2opP4svH3F6hQtaylKmtnCYB1Lsqald0CTvT-Q/edit?usp=sharing'},
+  {id:'afterschool',cat:'plan',ic:'sunset',   n:'돌봄방과후 시간표', d:'돌봄교실·방과후 운영 시간', k:'돌봄 방과후 늘봄', u:'https://docs.google.com/spreadsheets/d/18AUO2XJixN57oNpaEpSXekFfBkQE9H8AkUa4gX88MVA/edit?usp=drive_link'},
+  {id:'gym',       cat:'plan', ic:'ball',     n:'체육관 사용시간',  d:'체육관 사용 시간 배정', k:'체육관 강당 체육', u:'https://docs.google.com/spreadsheets/d/1z6B6GfNDC9VVufWndKl5LVBsUypnfjXwnVGgXTHka9c/edit?usp=sharing'},
+
+  {id:'duty',      cat:'work', ic:'people',   n:'업무분장표',          d:'선생님별 맡은 업무', k:'업무분장표 업무 분장 담당 부서', u:'https://docs.google.com/spreadsheets/d/1uw45uuT9mE8jGDSzkVjc7sUeeBv2zAsAopUqdmvqG2s/edit?usp=sharing'},
+  {id:'delegate',  cat:'work', ic:'stamp',    n:'위임전결 규정',  d:'결재 권한과 학교 규정', k:'위임전결 위임 전결 결재 규정', u:'https://docs.google.com/spreadsheets/d/1jM5FX5T-l1uSY8gfLlZCE3tYTCRKngQ7Q8c1E2WGOFk/edit?usp=sharing'},
+  {id:'committee', cat:'work', ic:'committee',n:'각종위원회 모음',  d:'위원회 구성과 명단', k:'위원회 협의회', u:''},
+  {id:'forms',     cat:'work', ic:'file',     n:'학교 공통양식',    d:'자주 쓰는 서식 모음', k:'양식 서식 공문', u:''},
+  {id:'collab',    cat:'work', ic:'inbox',    n:'공동작업(취합)',   d:'함께 입력하는 취합 문서', k:'공동 취합 제출', u:''},
+
+  {id:'budget',    cat:'admin',ic:'coins',    n:'예산점검표',      d:'예산 집행 현황 확인', k:'예산 집행 회계', u:'https://docs.google.com/spreadsheets/d/1Em0WNUs_4AUoRbuwWKr31rLlgL6RZMFFgcj-mWQ7hDA/edit?usp=sharing'},
+  {id:'training',  cat:'admin',ic:'cap',      n:'연수이수 현황',    d:'필수 연수 이수 확인', k:'연수 이수 법정연수', u:'https://docs.google.com/spreadsheets/d/1Js5BDZ7yDt7HcW2YnbMuWv-yt4s4gGVn5QC3QJ_1wzQ/edit?usp=drive_link'},
+  {id:'record',    cat:'admin',ic:'idcard',   n:'범죄경력 발급관련', d:'범죄경력 조회 발급 안내', k:'범죄경력 발급관련 성범죄 조회 채용', u:'https://docs.google.com/document/d/1-pzT4tyUU683ijBzF8r4II4ZFh1AbDARdrmMuXE8Ukc/edit?usp=sharing'},
+  {id:'accounts',  cat:'admin',ic:'key',      n:'학교계정 모음', d:'업무용 사이트 계정 정보', k:'학교계정 모음 계정 아이디 비밀번호 로그인', u:'https://docs.google.com/spreadsheets/d/1HfXH6-7wSMOVppQogLgwA1gpIzOL16GpwzMPmsooDBw/edit?usp=drive_link'},
+
+  {id:'status',    cat:'place',ic:'chart',    n:'학교현황',        d:'학급·학생 수 등 기본 현황', k:'현황 학생수 학급수', u:'https://docs.google.com/spreadsheets/d/1JYRompAHZNkWI-I4wURDPpQ7UAypJrT-sXn0z5spoPw/edit?usp=sharing'},
+  {id:'map',       cat:'place',ic:'map',      n:'학교배치도',      d:'교실과 시설 위치', k:'배치도 교실 위치 지도', u:'https://docs.google.com/spreadsheets/d/12Wosi4nhnlmCxKSaCjDFJI0OYRoQFKY0rGCO6IglDKk/edit?usp=sharing'},
+  {id:'devices',   cat:'place',ic:'laptop',   n:'정보기자재 현황', d:'태블릿·노트북 등 정보 기자재', k:'정보기자재 현황 기자재 태블릿 노트북 크롬북 컴퓨터', u:'https://docs.google.com/spreadsheets/d/1-AJsZwyqE8JBAD2AKo9UW9CY8yLSlLhSZg_-FqreSzg/edit?usp=sharing'},
+  {id:'photos',    cat:'place',ic:'image',    n:'교육활동 사진',    d:'행사·수업 사진 폴더', k:'사진 앨범 행사', u:'https://drive.google.com/drive/folders/1-dOEJrpodHFB56kgea71RZnxYgh8njv2?usp=drive_link'},
+  {id:'joint',     cat:'place',ic:'school',   n:'공동학교',      d:'공동학교 운영 자료', k:'공동학교 공동교육', u:'https://docs.google.com/spreadsheets/d/1--C_Z8apEKHGhX4f2Ah_hts9Zg1eDO1zdiSdAW-L8sg/edit?usp=sharing'},
+
+  {id:'emergency', cat:'safe', ic:'phone',    n:'비상연락망',      d:'교직원 비상 연락처', k:'연락처 전화 비상', u:'https://docs.google.com/spreadsheets/d/1M70CqvVdUSi24EMDOAZqrvc69CFtp4p75gCiKch4gVw/edit?usp=drive_link'},
+  {id:'dispatch',  cat:'safe', ic:'car',      n:'배차현황',        d:'차량 배차 신청·일정', k:'배차현황 배차 차량 출장', u:'https://docs.google.com/spreadsheets/d/16afgCGyxrUXLdCYMtaC9bnFH6-h1G4GMOo-oBek6oEE/edit?usp=drive_link'},
+  {id:'bus',       cat:'safe', ic:'bus',      n:'통학버스',   d:'차량 탑승자 명단', k:'통학버스 통학 버스 탑승 노선 등하교', u:'https://docs.google.com/spreadsheets/d/132woj_dwHuWbn3a1vvfCndV9ot0LuGsS2ZU84OFVPYo/edit?usp=drive_link'}
+];
+const DEF_FAV=['weekly','monthly','calendar','duty','emergency','timetable','daily','accounts'];
+const PASS='9015';
+
+/* ---------- 아이콘 ---------- */
+const I={
+cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+calCheck:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/>',
+calMonth:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/>',
+calWeek:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M7.5 15.2h9"/>',
+grid:'<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 3.5v17M15 3.5v17"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+sunset:'<path d="M12 3v3M5.2 7.2l1.6 1.6M18.8 7.2l-1.6 1.6M2.5 15h2M19.5 15h2M7 15a5 5 0 0 1 10 0M3 19h18"/>',
+ball:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6 6c2.5 3 2.5 9 0 12M18 6c-2.5 3-2.5 9 0 12"/>',
+people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 13.6a4.6 4.6 0 0 1 5 4.6"/>',
+stamp:'<circle cx="12" cy="6" r="2.8"/><path d="M10.6 8.6 10 13h4l-.6-4.4M4.5 13h15v4h-15zM6 20.5h12"/>',
+committee:'<circle cx="12" cy="6" r="2.4"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M3 20c.4-3 4-5 9-5s8.6 2 9 5"/>',
+file:'<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h4.5"/>',
+inbox:'<path d="M3.5 13 6 5.5h12l2.5 7.5v5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 13h5l1.5 2.5h4l1.5-2.5h5"/>',
+coins:'<ellipse cx="12" cy="6.5" rx="6.5" ry="2.8"/><path d="M5.5 6.5v5.5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V6.5M5.5 12v5.5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V12"/>',
+cap:'<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5M21.5 9v5.5"/>',
+idcard:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.8-2.1 3.2-2.1s2.6.7 3.2 2.1M14.5 10h4M14.5 13.5h3"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/>',
+phone:'<path d="M5.5 3.5h3l2 5-2.3 1.4a11 11 0 0 0 5.9 5.9l1.4-2.3 5 2v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2z"/>',
+car:'<path d="M5 11.5 6.8 6.6A2 2 0 0 1 8.7 5.3h6.6a2 2 0 0 1 1.9 1.3l1.8 4.9"/><rect x="3" y="11.5" width="18" height="6" rx="2"/><path d="M6 17.5v2M18 17.5v2"/><circle cx="7.5" cy="14.5" r=".9"/><circle cx="16.5" cy="14.5" r=".9"/>',
+bus:'<rect x="4.5" y="3.5" width="15" height="14.5" rx="3"/><path d="M4.5 11h15M8 18v2.5M16 18v2.5M9 6.5h6"/><circle cx="8.3" cy="14.5" r=".9"/><circle cx="15.7" cy="14.5" r=".9"/>',
+chart:'<path d="M3.5 20.5h17M7 20.5v-6M12 20.5V8M17 20.5v-9.5"/>',
+map:'<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>',
+laptop:'<rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2.5 19h19"/>',
+image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5 15.5 11l-9 8.5"/>',
+school:'<path d="M3 20.5h18M5 20.5V10l7-4.5 7 4.5v10.5M10 20.5v-4.5h4v4.5M12 5.5V2.5l3 1-3 1"/>',
+clip:'<rect x="5.5" y="4.5" width="13" height="16.5" rx="2"/><path d="M9 4.5v-1h6v1M9 10h6M9 13.5h6M9 17h3.5"/>',
+shield:'<path d="M12 3.2 19.5 6v5.6c0 4.6-3.2 7.8-7.5 9.2-4.3-1.4-7.5-4.6-7.5-9.2V6z"/><path d="M12 8.5v4.5M12 16h.01"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+home:'<path d="M3.5 10.5 12 3.5l8.5 7v9a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5a1.5 1.5 0 0 1-1.5-1.5z"/>',
+apps:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+menu:'<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
+up:'<path d="m6.5 14.5 5.5-5.5 5.5 5.5"/>',
+lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+back:'<path d="M9 5.5h10.5a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L3 12z"/><path d="m11.5 9.5 5 5M16.5 9.5l-5 5"/>',
+warn:'<path d="M12 4 21 19.5H3z"/><path d="M12 10v4M12 16.8h.01"/>',
+reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/>',
+trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>'
+};
+const svg=(k,fill)=>`<svg class="i${fill?' fill':''}" viewBox="0 0 24 24" aria-hidden="true">${I[k]||''}</svg>`;
+
+/* ---------- 저장 (이 기기에만 저장됨) ---------- */
+const K={unlock:'daeui-manual-unlocked',remember:'daeui-manual-remember',fav:'daeui-manual-fav',recent:'daeui-manual-recent'};
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const ses={
+  get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},
+  del(k){try{sessionStorage.removeItem(k)}catch(e){}}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+const catOf=id=>CATS.find(c=>c.id===id);
+const kind=u=>!u?'준비 중':u.includes('/spreadsheets/')?'시트':u.includes('/document/')?'문서':u.includes('/folders/')?'폴더':'링크';
+
+let fav=store.get(K.fav,null);
+fav=(Array.isArray(fav)?fav:DEF_FAV.slice()).filter(id=>byId[id]);
+let recent=store.get(K.recent,[]);
+recent=(Array.isArray(recent)?recent:[]).filter(r=>r&&byId[r.id]&&typeof r.t==='number');
+let filter='all', query='', view='home';
+
+document.querySelectorAll('[data-i]').forEach(el=>{el.outerHTML=svg(el.dataset.i)});
+
+/* ---------- 초성 검색 ---------- */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=s=>[...s].map(ch=>{const c=ch.charCodeAt(0)-44032;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
+function match(it,q){
+  q=q.replace(/\s/g,'');
+  if(!q)return true;
+  const hay=(it.n+it.d+it.k+catOf(it.cat).n).replace(/\s/g,'');
+  if(hay.includes(q))return true;
+  if(/^[ㄱ-ㅎ]+$/.test(q))return cho(it.n.replace(/\s/g,'')).includes(q);
+  return false;
+}
+
+/* ---------- 조각 그리기 ---------- */
+function opener(it,cls,inner){
+  return it.u
+    ?`<a class="${cls}" href="${esc(it.u)}" data-open="${it.id}">${inner}</a>`
+    :`<button type="button" class="${cls}" data-soon="${it.id}">${inner}</button>`;
+}
+const icon=it=>`<span class="ic c${catOf(it.cat).c}">${svg(it.ic)}</span>`;
+function row(it,sub,o={}){
+  const on=fav.includes(it.id);
+  const inner=`${icon(it)}<span class="tx"><b>${esc(it.n)}${it.u?'':'<span class="pill">준비 중</span>'}</b><small>${esc(sub)}</small></span>`;
+  const up=o.up?`<button type="button" class="mini" data-up="${it.id}" aria-label="${esc(it.n)} 한 칸 위로" ${o.first?'disabled':''}>${svg('up')}</button>`:'';
+  return `<div class="row">${opener(it,'go',inner)}${up}<button type="button" class="star" data-star="${it.id}" aria-pressed="${on}" aria-label="${esc(it.n)} 즐겨찾기 ${on?'빼기':'담기'}">${svg('star',on)}</button></div>`;
+}
+const subLine=it=>it.u?`${kind(it.u)} · ${it.d}`:it.d;
+function ago(t){
+  const m=Math.round((Date.now()-t)/60000);
+  if(m<1)return'방금 전'; if(m<60)return m+'분 전';
+  const h=Math.round(m/60); if(h<24)return h+'시간 전';
+  const d=Math.round(h/24); if(d===1)return'어제'; if(d<7)return d+'일 전';
+  const x=new Date(t); return (x.getMonth()+1)+'월 '+x.getDate()+'일';
+}
+
+/* ---------- 화면별 그리기 ---------- */
+function renderHome(){
+  const now=new Date(), W='일월화수목금토', wd=now.getDay();
+  $('today').textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${W[wd]}요일, 좋은 하루 보내세요`;
+  const weekend=wd===0||wd===6;
+  const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((wd+6)%7)+(weekend?7:0));
+  const fri=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+4);
+  const f=x=>`${x.getMonth()+1}.${x.getDate()}`;
+  $('wkLabel').textContent=weekend?'다음 주':'이번 주';
+  $('wkRange').textContent=`${f(mon)}(월) – ${f(fri)}(금)`;
+  $('wkBtns').innerHTML=['weekly','monthly','calendar'].map(id=>{const it=byId[id];return opener(it,'wb',`${svg(it.ic)}<span>${esc(it.n)}</span>`)}).join('');
+
+  const q8=fav.slice(0,8);
+  $('quick').innerHTML=q8.length
+    ?q8.map(id=>{const it=byId[id];return opener(it,'qt',`${icon(it)}<span>${esc(it.n)}</span>`)}).join('')
+    :`<p class="empty" style="grid-column:1/-1;box-shadow:none;margin:0"><b>즐겨찾기가 비어 있어요</b>전체 메뉴에서 별을 눌러 담아 보세요.</p>`;
+
+  $('cats').innerHTML=CATS.map(c=>{
+    const n=ITEMS.filter(it=>it.cat===c.id).length;
+    return `<button type="button" class="cat c${c.c}" data-cat="${c.id}"><span class="ic">${svg(c.ic)}</span><span><b>${c.n}</b><small>${n}개 메뉴</small></span></button>`;
+  }).join('')+`<button type="button" class="cat all" data-cat="all"><span class="ic">${svg('apps')}</span><span><b>전체 메뉴</b><small>${ITEMS.length}개 한눈에</small></span></button>`;
+
+  $('recent').innerHTML=recent.length
+    ?`<div class="list">${recent.slice(0,5).map(r=>row(byId[r.id],`${kind(byId[r.id].u)} · ${ago(r.t)}`)).join('')}</div>`
+    :`<div class="empty"><b>아직 열어본 메뉴가 없어요</b>메뉴를 누르면 여기에 차곡차곡 모여요.</div>`;
+}
+
+function renderAll(){
+  $('chips').innerHTML=[{id:'all',n:'전체'}].concat(CATS).map(c=>`<button type="button" class="chip" data-chip="${c.id}" aria-pressed="${filter===c.id}">${c.n}</button>`).join('');
+  $('qx').hidden=!query;
+  const hits=ITEMS.filter(it=>(filter==='all'||it.cat===filter)&&match(it,query));
+  if(!hits.length){
+    $('allList').innerHTML=`<div class="empty" style="margin-top:20px"><b>‘${esc(query.trim())}’에 맞는 메뉴가 없어요</b>다른 낱말이나 초성(예: ㅈㄱ → 주간계획)으로 찾아보세요.${filter!=='all'?'<br>위에서 ‘전체’를 누르면 모든 분류에서 찾아요.':''}</div>`;
+    return;
+  }
+  $('allList').innerHTML=CATS.filter(c=>filter==='all'||c.id===filter).map(c=>{
+    const its=hits.filter(it=>it.cat===c.id);
+    if(!its.length)return'';
+    return `<h2 class="gh c${c.c}"><i></i>${c.n}<small>${its.length}</small></h2><div class="list">${its.map(it=>row(it,subLine(it))).join('')}</div>`;
+  }).join('');
+}
+
+function renderFav(){
+  $('favList').innerHTML=fav.length
+    ?`<div class="list">${fav.map((id,i)=>row(byId[id],subLine(byId[id]),{up:true,first:i===0})).join('')}</div>`
+    :`<div class="empty"><b>즐겨찾기가 비어 있어요</b>전체 메뉴에서 별을 누르면 여기에 담겨요.</div>`;
+}
+
+const VIEWS=['home','all','fav','more'];
+function show(v){
+  if(!VIEWS.includes(v))v='home';
+  const changed=v!==view; view=v;
+  VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
+  document.querySelectorAll('.tabs a').forEach(a=>{a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(v==='home')renderHome(); else if(v==='all')renderAll(); else if(v==='fav')renderFav();
+  if(changed)window.scrollTo(0,0);
+}
+function refresh(){ if(view==='home')renderHome(); else if(view==='all')renderAll(); else if(view==='fav')renderFav(); }
+
+let tt;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2000);
+}
+
+/* ---------- 잠금 ---------- */
+let code='';
+const isUnlocked=()=>ses.get(K.unlock)==='1'||store.get(K.remember,false)===true;
+function paintDots(){ [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<code.length)); }
+function openApp(){ $('lock').hidden=true; $('app').hidden=false; view=''; show(location.hash.slice(1)||'home'); }
+function check(){
+  if(code===PASS){
+    ses.set(K.unlock,'1');
+    if($('remember').checked)store.set(K.remember,true);
+    code=''; paintDots(); openApp();
+  }else{
+    $('err').textContent='비밀번호가 올바르지 않아요. 다시 눌러 주세요';
+    const lk=$('lk'); lk.classList.remove('shake'); void lk.offsetWidth; lk.classList.add('shake');
+    code=''; paintDots();
+  }
+}
+function press(k){
+  if(code.length>=4&&k!=='del')return;
+  code=k==='del'?code.slice(0,-1):code+k;
+  paintDots();
+  if(code.length===4)setTimeout(check,140);
+}
+$('pad').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)press(b.dataset.k)});
+document.addEventListener('keydown',e=>{
+  if($('lock').hidden)return;
+  if(/^[0-9]$/.test(e.key))press(e.key);
+  else if(e.key==='Backspace')press('del');
+});
+
+/* ---------- 누름 처리 ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-soon],[data-star],[data-up],[data-cat],[data-chip]');
+  if(!t)return;
+  if(t.dataset.open){
+    const id=t.dataset.open;
+    recent=[{id,t:Date.now()}].concat(recent.filter(r=>r.id!==id)).slice(0,10);
+    store.set(K.recent,recent);
+    setTimeout(refresh,400);
+    return;
+  }
+  if(t.dataset.soon){ toast('아직 링크가 연결되지 않은 메뉴예요'); return; }
+  if(t.dataset.star){
+    const id=t.dataset.star, on=fav.includes(id);
+    fav=on?fav.filter(x=>x!==id):fav.concat(id);
+    store.set(K.fav,fav); refresh();
+    toast(on?'즐겨찾기에서 뺐어요':(fav.length<=8?'홈 화면 자주 쓰는 메뉴에 담았어요':'즐겨찾기에 담았어요'));
+    return;
+  }
+  if(t.dataset.up){
+    const i=fav.indexOf(t.dataset.up);
+    if(i>0){[fav[i-1],fav[i]]=[fav[i],fav[i-1]];store.set(K.fav,fav);renderFav();}
+    return;
+  }
+  if(t.dataset.cat){ filter=t.dataset.cat; query=''; $('q').value=''; location.hash='all'; show('all'); return; }
+  if(t.dataset.chip){ filter=t.dataset.chip; renderAll(); return; }
+});
+
+$('homeSearch').addEventListener('click',()=>{
+  filter='all'; location.hash='all'; show('all'); $('q').focus();
+});
+$('q').addEventListener('input',e=>{ query=e.target.value; renderAll(); });
+$('q').addEventListener('keydown',e=>{ if(e.key==='Enter')e.target.blur(); });
+$('qx').addEventListener('click',()=>{ query=''; $('q').value=''; renderAll(); $('q').focus(); });
+$('relock').addEventListener('click',()=>{
+  ses.del(K.unlock); store.del(K.remember);
+  $('app').hidden=true; $('lock').hidden=false; $('remember').checked=false;
+  $('err').textContent='비밀번호 4자리를 눌러 주세요'; code=''; paintDots();
+});
+$('clearRecent').addEventListener('click',()=>{ recent=[]; store.del(K.recent); toast('최근 기록을 지웠어요'); });
+$('resetFav').addEventListener('click',()=>{ fav=DEF_FAV.slice(); store.set(K.fav,fav); toast('즐겨찾기를 처음 상태로 되돌렸어요'); });
+
+addEventListener('hashchange',()=>{ if(!$('app').hidden)show(location.hash.slice(1)); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!$('app').hidden)refresh(); });
+
+if(isUnlocked())openApp();
+}
+</script>
+</body>
+</html>
