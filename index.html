@@ -278,6 +278,22 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<style>
+/* 가로 모드(화면 높이가 낮을 때) */
+@media (orientation:landscape) and (max-height:520px){
+.lock{padding:max(10px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.lk{display:grid;grid-template-columns:auto auto;grid-auto-flow:row;column-gap:56px;row-gap:8px;align-items:center;justify-items:center}
+.lk>*{grid-column:1}.lk>.pad{grid-column:2;grid-row:1/span 6;align-self:center}
+.lk .logo{width:64px}.lk h1{font-size:26px}
+.pad{--kb:clamp(40px,13vh,58px);gap:8px 18px}.pad button{font-size:24px}
+.remember{min-height:36px}
+#app{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+.tabs a{flex-direction:row;justify-content:center;gap:8px;padding:12px 0;font-size:13.5px}
+.toast{bottom:calc(70px + env(safe-area-inset-bottom))}
+.top{padding-top:calc(env(safe-area-inset-top) + 10px)}
+.bar{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:10px}
+}
+</style>
 <script>
 {
 /* ---------- 메뉴 데이터 ----------
