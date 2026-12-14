@@ -1,9 +1,9 @@
 /* 대의초설명서 · 메뉴 관리 (구글 시트 연동) */
 (function(){
 'use strict';
-var API='https://script.google.com/macros/s/AKfycbzkzY_FD8JEyHGbaN88OPsi4DrIrPQqUtdfE8ak724a3E6nCCHojctrQnMSlBDU9jjQ/exec';
 var CK='daeui-menu-cache', NK='daeui-editor-name';
 var D=window.DAEUI; if(!D)return;
+var API=D.api;
 var $=function(s,r){return (r||document).querySelector(s)};
 var esc=D.esc;
 function ls(k,v){try{if(v===undefined){var x=localStorage.getItem(k);return x==null?null:JSON.parse(x)}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
@@ -24,16 +24,17 @@ for(var k in extra)if(!D.icons[k])D.icons[k]=extra[k];
 /*__framed*/
 if(window.top!==window){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&/^https?:/.test(a.href)){a.target='_blank';a.rel='noopener';}},true);}
 
-/* ---------- 읽기: 캐시 → 최신 ---------- */
+/* ---------- 읽기: 앱 본체가 인증 후 불러옴 ---------- */
 function apply(d){ if(d&&d.ok&&d.cats&&d.items&&d.cats.length)D.set(d.cats,d.items); }
-var cached=ls(CK); if(cached)apply(cached);
-fetch(API).then(function(r){return r.json()}).then(function(d){ if(d&&d.ok){ls(CK,d);apply(d);} }).catch(function(){});
 
 /* ---------- 쓰기 ---------- */
 function post(body){
   body.code=D.pass; body.by=ls(NK)||'';
   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
     .then(function(r){return r.json()});
+}
+function rawPost(body){
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()});
 }
 var all=null; // 관리용(숨김 포함)
 
@@ -100,7 +101,7 @@ function list(){
 }
 function busy(p){
   D.toast('저장하는 중…');
-  return p.then(function(d){afterSave(d);D.toast('저장했어요');return d;}).catch(function(e){D.toast(e&&e.error==='url'?'링크 주소가 올바르지 않아요':'저장하지 못했어요. 다시 시도해 주세요');throw e;});
+  return p.then(function(d){afterSave(d);D.toast('저장했어요');return d;}).catch(function(e){D.toast(e&&e.error==='url'?'링크 주소가 올바르지 않아요':e&&e.error==='code'?'비밀번호가 바뀌었어요. 앱을 다시 열어 주세요':'저장하지 못했어요. 다시 시도해 주세요');throw e;});
 }
 function guess(u){ return /\/spreadsheets\//.test(u)?'grid':/\/document\//.test(u)?'file':/\/folders\//.test(u)?'folder':/\/presentation\//.test(u)?'chart':/\/forms\//.test(u)?'clip':'file'; }
 
@@ -132,7 +133,44 @@ function cat(c){
   var n=(prompt(c?'분류 이름을 고쳐 주세요':'새 분류 이름',c?c.n:'')||'').trim(); if(!n)return;
   busy(post({action:'saveCat',cat:{id:c?c.id:'',n:n,ic:'folder'}})).then(list,function(){});
 }
+/* ---------- 관리자 도구: 앱 비밀번호 변경 ---------- */
+var aroot=null;
+function aclose(){ if(aroot){aroot.remove();aroot=null;document.documentElement.style.overflow='';} }
+function adminOpen(){
+  aroot=document.createElement('div'); aroot.className='mg'; document.body.appendChild(aroot);
+  document.documentElement.style.overflow='hidden'; step1('');
+}
+function adminShell(title,body){
+  aroot.innerHTML='<div class="mg-in"><div class="mg-top"><button class="mg-ib" id="ax" aria-label="닫기">'+ic('x')+'</button><h1>'+title+'</h1></div><div class="mg-form">'+body+'</div></div>';
+  $('#ax',aroot).onclick=aclose;
+}
+function step1(msg){
+  adminShell('관리자 도구','<p class="mg-note">관리자 번호를 입력하면 앱 비밀번호를 바꿀 수 있어요.</p><label>관리자 번호</label><input id="a-n" type="password" inputmode="numeric" autocomplete="off" maxlength="12"><div class="mg-err" id="a-e">'+(msg||'')+'</div><button class="mg-btn p" id="a-s" style="justify-content:center">확인</button>');
+  var go=function(){
+    var v=$('#a-n',aroot).value.trim(), e=$('#a-e',aroot); if(!v){e.textContent='관리자 번호를 입력해 주세요';return}
+    e.textContent='확인하는 중…';
+    rawPost({action:'adminCheck',admin:v}).then(function(d){
+      if(d.ok)step2(v); else e.textContent=d.error==='locked'?'시도가 너무 많아 잠겼어요. 잠시 뒤에 다시 해 주세요':'관리자 번호가 맞지 않아요';
+    }).catch(function(){e.textContent='인터넷 연결을 확인해 주세요'});
+  };
+  $('#a-s',aroot).onclick=go; $('#a-n',aroot).onkeydown=function(e){if(e.key==='Enter')go()};
+}
+function step2(adm){
+  adminShell('비밀번호 바꾸기','<p class="mg-note">새 비밀번호는 숫자 4자리예요. 바꾸면 모든 선생님이 새 비밀번호로 다시 들어와야 해요.</p><label>새 비밀번호 (숫자 4자리)</label><input id="b-1" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><label>한 번 더</label><input id="b-2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><div class="mg-err" id="b-e"></div><button class="mg-btn p" id="b-s" style="justify-content:center">비밀번호 바꾸기</button>');
+  $('#b-s',aroot).onclick=function(){
+    var a=$('#b-1',aroot).value, b=$('#b-2',aroot).value, e=$('#b-e',aroot);
+    if(!/^\d{4}$/.test(a)){e.textContent='숫자 4자리로 입력해 주세요';return}
+    if(a!==b){e.textContent='두 번 입력한 번호가 달라요';return}
+    var btn=this; btn.disabled=true; e.textContent='바꾸는 중…';
+    rawPost({action:'setCode',admin:adm,newCode:a,by:ls(NK)||'관리자'}).then(function(d){
+      if(!d.ok)throw d;
+      adminShell('바꿨어요','<p class="mg-note">새 비밀번호로 바꿨어요. 다른 선생님들께 새 번호를 알려 주세요. 이 화면은 다시 열려요.</p><button class="mg-btn p" id="b-ok" style="justify-content:center">확인</button>');
+      $('#b-ok',aroot).onclick=function(){location.reload()};
+    }).catch(function(d){btn.disabled=false;e.textContent=d&&d.error==='locked'?'잠겼어요. 잠시 뒤에 다시 해 주세요':d&&d.error==='code'?'관리자 번호가 맞지 않아요':'바꾸지 못했어요. 다시 시도해 주세요'});
+  };
+}
 document.addEventListener('click',function(e){
+  if(e.target.closest('#adminTool')){adminOpen();return;}
   var t=e.target.closest('#menuAdmin'); if(t){open();return;}
   if(!root||!root.contains(e.target))return;
   var b;

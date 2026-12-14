@@ -234,6 +234,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
       <div class="row"><button type="button" class="go" id="relock"><span class="ic"><span data-i="lock"></span></span><span class="tx"><b>잠금 다시 걸기</b><small>다음에 열 때 비밀번호를 다시 물어요</small></span></button></div>
       <div class="row"><button type="button" class="go" id="clearRecent"><span class="ic"><span data-i="trash"></span></span><span class="tx"><b>최근 기록 지우기</b><small>이 기기에 남은 열어본 기록만 지워요</small></span></button></div>
       <div class="row"><button type="button" class="go" id="menuAdmin"><span class="ic"><span data-i="gear"></span></span><span class="tx"><b>메뉴 관리</b><small>메뉴를 추가·수정하고 구글 시트를 연결해요</small></span></button></div>
+      <div class="row"><button type="button" class="go" id="adminTool"><span class="ic"><span data-i="key"></span></span><span class="tx"><b>관리자 도구</b><small>앱 비밀번호 바꾸기 (관리자 번호 필요)</small></span></button></div>
       <div class="row"><button type="button" class="go" id="resetFav"><span class="ic"><span data-i="reset"></span></span><span class="tx"><b>즐겨찾기 처음 상태로</b><small>기본 8개 메뉴로 되돌려요</small></span></button></div>
     </div>
     <p class="warn"><span data-i="warn"></span><span>포함된 개인정보와 기관정보 사적 이용 시 관련 법령에 의거 처벌 받으실 수 있으니 유념하시기 바랍니다.</span></p>
@@ -301,45 +302,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
    u: 링크 주소 (비워 두면 '준비 중'으로 표시)
    d: 한 줄 설명 (예시 문구 — 학교 상황에 맞게 고쳐 쓰세요)
    k: 검색용 낱말 (띄어쓰기로 구분) */
-let CATS=[
-  {id:'plan', n:'일정·시간표',   c:1, ic:'cal'},
-  {id:'work', n:'업무·규정',     c:2, ic:'clip'},
-  {id:'admin',n:'행정·복무',     c:3, ic:'coins'},
-  {id:'place',n:'시설·현황',    c:4, ic:'school'},
-  {id:'safe', n:'안전·차량',     c:5, ic:'shield'}
-];
-let ITEMS=[
-  {id:'weekly',    cat:'plan', ic:'calWeek',  n:'주간계획',        d:'이번 주 일정과 전달 사항', k:'주간 이번주', u:'https://docs.google.com/spreadsheets/d/1rgqAlAJ-gZljRTD47Rrk2xKCnEQLO3pbBX4rZV6xdhA/edit?usp=drive_link'},
-  {id:'monthly',   cat:'plan', ic:'calMonth', n:'월중계획',        d:'이달의 행사와 업무 일정', k:'월간 이번달', u:'https://docs.google.com/spreadsheets/d/1SxIh5SAYHx1GA5n3tBJ7tKDu-2X5DpJmLoyCCuaRKzY/edit?usp=sharing'},
-  {id:'calendar',  cat:'plan', ic:'calCheck', n:'학사일정',        d:'연간 행사·방학·개학 일정', k:'연간 행사 방학 개학', u:'https://docs.google.com/spreadsheets/d/1fyPAimQRxx2ZB5N3zpaIn_-zXWphys8hCQ3L_cR_Sgo/edit?usp=drive_link'},
-  {id:'timetable', cat:'plan', ic:'grid',     n:'전체시간표',      d:'학년·반별 수업 시간표', k:'시간표 수업 교과', u:'https://docs.google.com/spreadsheets/d/1MwFP0SbUUP9-lnlAVyFy8rB4LnRuASzOYLS45ZbklEk/edit?usp=drive_link'},
-  {id:'daily',     cat:'plan', ic:'clock',    n:'일과시간표',        d:'수업 시작·쉬는 시간', k:'일과시간표 일과 시정 종 쉬는시간 점심', u:'https://docs.google.com/spreadsheets/d/1eKExr2opP4svH3F6hQtaylKmtnCYB1Lsqald0CTvT-Q/edit?usp=sharing'},
-  {id:'afterschool',cat:'plan',ic:'sunset',   n:'돌봄방과후 시간표', d:'돌봄교실·방과후 운영 시간', k:'돌봄 방과후 늘봄', u:'https://docs.google.com/spreadsheets/d/18AUO2XJixN57oNpaEpSXekFfBkQE9H8AkUa4gX88MVA/edit?usp=drive_link'},
-  {id:'gym',       cat:'plan', ic:'ball',     n:'체육관 사용시간',  d:'체육관 사용 시간 배정', k:'체육관 강당 체육', u:'https://docs.google.com/spreadsheets/d/1z6B6GfNDC9VVufWndKl5LVBsUypnfjXwnVGgXTHka9c/edit?usp=sharing'},
-
-  {id:'duty',      cat:'work', ic:'people',   n:'업무분장표',          d:'선생님별 맡은 업무', k:'업무분장표 업무 분장 담당 부서', u:'https://docs.google.com/spreadsheets/d/1uw45uuT9mE8jGDSzkVjc7sUeeBv2zAsAopUqdmvqG2s/edit?usp=sharing'},
-  {id:'delegate',  cat:'work', ic:'stamp',    n:'위임전결 규정',  d:'결재 권한과 학교 규정', k:'위임전결 위임 전결 결재 규정', u:'https://docs.google.com/spreadsheets/d/1jM5FX5T-l1uSY8gfLlZCE3tYTCRKngQ7Q8c1E2WGOFk/edit?usp=sharing'},
-  {id:'committee', cat:'work', ic:'committee',n:'각종위원회 모음',  d:'위원회 구성과 명단', k:'위원회 협의회', u:''},
-  {id:'forms',     cat:'work', ic:'file',     n:'학교 공통양식',    d:'자주 쓰는 서식 모음', k:'양식 서식 공문', u:''},
-  {id:'collab',    cat:'work', ic:'inbox',    n:'공동작업(취합)',   d:'함께 입력하는 취합 문서', k:'공동 취합 제출', u:''},
-
-  {id:'budget',    cat:'admin',ic:'coins',    n:'예산점검표',      d:'예산 집행 현황 확인', k:'예산 집행 회계', u:'https://docs.google.com/spreadsheets/d/1Em0WNUs_4AUoRbuwWKr31rLlgL6RZMFFgcj-mWQ7hDA/edit?usp=sharing'},
-  {id:'training',  cat:'admin',ic:'cap',      n:'연수이수 현황',    d:'필수 연수 이수 확인', k:'연수 이수 법정연수', u:'https://docs.google.com/spreadsheets/d/1Js5BDZ7yDt7HcW2YnbMuWv-yt4s4gGVn5QC3QJ_1wzQ/edit?usp=drive_link'},
-  {id:'record',    cat:'admin',ic:'idcard',   n:'범죄경력 발급관련', d:'범죄경력 조회 발급 안내', k:'범죄경력 발급관련 성범죄 조회 채용', u:'https://docs.google.com/document/d/1-pzT4tyUU683ijBzF8r4II4ZFh1AbDARdrmMuXE8Ukc/edit?usp=sharing'},
-  {id:'accounts',  cat:'admin',ic:'key',      n:'학교계정 모음', d:'업무용 사이트 계정 정보', k:'학교계정 모음 계정 아이디 비밀번호 로그인', u:'https://docs.google.com/spreadsheets/d/1HfXH6-7wSMOVppQogLgwA1gpIzOL16GpwzMPmsooDBw/edit?usp=drive_link'},
-
-  {id:'status',    cat:'place',ic:'chart',    n:'학교현황',        d:'학급·학생 수 등 기본 현황', k:'현황 학생수 학급수', u:'https://docs.google.com/spreadsheets/d/1JYRompAHZNkWI-I4wURDPpQ7UAypJrT-sXn0z5spoPw/edit?usp=sharing'},
-  {id:'map',       cat:'place',ic:'map',      n:'학교배치도',      d:'교실과 시설 위치', k:'배치도 교실 위치 지도', u:'https://docs.google.com/spreadsheets/d/12Wosi4nhnlmCxKSaCjDFJI0OYRoQFKY0rGCO6IglDKk/edit?usp=sharing'},
-  {id:'devices',   cat:'place',ic:'laptop',   n:'정보기자재 현황', d:'태블릿·노트북 등 정보 기자재', k:'정보기자재 현황 기자재 태블릿 노트북 크롬북 컴퓨터', u:'https://docs.google.com/spreadsheets/d/1-AJsZwyqE8JBAD2AKo9UW9CY8yLSlLhSZg_-FqreSzg/edit?usp=sharing'},
-  {id:'photos',    cat:'place',ic:'image',    n:'교육활동 사진',    d:'행사·수업 사진 폴더', k:'사진 앨범 행사', u:'https://drive.google.com/drive/folders/1-dOEJrpodHFB56kgea71RZnxYgh8njv2?usp=drive_link'},
-  {id:'joint',     cat:'place',ic:'school',   n:'공동학교',      d:'공동학교 운영 자료', k:'공동학교 공동교육', u:'https://docs.google.com/spreadsheets/d/1--C_Z8apEKHGhX4f2Ah_hts9Zg1eDO1zdiSdAW-L8sg/edit?usp=sharing'},
-
-  {id:'emergency', cat:'safe', ic:'phone',    n:'비상연락망',      d:'교직원 비상 연락처', k:'연락처 전화 비상', u:'https://docs.google.com/spreadsheets/d/1M70CqvVdUSi24EMDOAZqrvc69CFtp4p75gCiKch4gVw/edit?usp=drive_link'},
-  {id:'dispatch',  cat:'safe', ic:'car',      n:'배차현황',        d:'차량 배차 신청·일정', k:'배차현황 배차 차량 출장', u:'https://docs.google.com/spreadsheets/d/16afgCGyxrUXLdCYMtaC9bnFH6-h1G4GMOo-oBek6oEE/edit?usp=drive_link'},
-  {id:'bus',       cat:'safe', ic:'bus',      n:'통학버스',   d:'차량 탑승자 명단', k:'통학버스 통학 버스 탑승 노선 등하교', u:'https://docs.google.com/spreadsheets/d/132woj_dwHuWbn3a1vvfCndV9ot0LuGsS2ZU84OFVPYo/edit?usp=drive_link'}
-];
+let CATS=[];
+let ITEMS=[];
 const DEF_FAV=['weekly','monthly','calendar','duty','emergency','timetable','daily','accounts'];
-const PASS='9015';
+let APPCODE='';
+const API='https://script.google.com/macros/s/AKfycbzkzY_FD8JEyHGbaN88OPsi4DrIrPQqUtdfE8ak724a3E6nCCHojctrQnMSlBDU9jjQ/exec';
+const CKEY='daeui-menu-cache', SC='daeui-code-s', LC='daeui-code-l';
 
 /* ---------- 아이콘 ---------- */
 const I={
@@ -517,16 +485,24 @@ let code='';
 const isUnlocked=()=>ses.get(K.unlock)==='1'||store.get(K.remember,false)===true;
 function paintDots(){ [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<code.length)); }
 function openApp(){ $('lock').hidden=true; $('app').hidden=false; view=''; show(location.hash.slice(1)||'home'); }
+function fail(msg){
+  $('err').textContent=msg;
+  const lk=$('lk'); lk.classList.remove('shake'); void lk.offsetWidth; lk.classList.add('shake');
+  code=''; paintDots();
+}
+function askMenu(c){
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'menu',code:c})})
+    .then(r=>r.json(),()=>{throw 'net'})
+    .then(d=>{ if(d&&d.ok&&d.cats)return d; throw (d&&d.error)||'net'; });
+}
+function applyMenu(d){ store.set(CKEY,{ok:true,cats:d.cats,items:d.items}); window.DAEUI.set(d.cats,d.items); }
 function check(){
-  if(code===PASS){
-    ses.set(K.unlock,'1');
-    if($('remember').checked)store.set(K.remember,true);
-    code=''; paintDots(); openApp();
-  }else{
-    $('err').textContent='비밀번호가 올바르지 않아요. 다시 눌러 주세요';
-    const lk=$('lk'); lk.classList.remove('shake'); void lk.offsetWidth; lk.classList.add('shake');
-    code=''; paintDots();
-  }
+  const c=code; $('err').textContent='확인하는 중…';
+  askMenu(c).then(d=>{
+    ses.set(K.unlock,'1'); ses.set(SC,c);
+    if($('remember').checked){store.set(K.remember,true);store.set(LC,c);}
+    APPCODE=c; applyMenu(d); code=''; paintDots(); openApp();
+  }).catch(e=>fail(e==='code'?'비밀번호가 올바르지 않아요. 다시 눌러 주세요':e==='locked'?'시도가 너무 많아요. 잠시 뒤에 다시 해 주세요':'인터넷 연결을 확인해 주세요'));
 }
 function press(k){
   if(code.length>=4&&k!=='del')return;
@@ -576,7 +552,7 @@ $('q').addEventListener('input',e=>{ query=e.target.value; renderAll(); });
 $('q').addEventListener('keydown',e=>{ if(e.key==='Enter')e.target.blur(); });
 $('qx').addEventListener('click',()=>{ query=''; $('q').value=''; renderAll(); $('q').focus(); });
 $('relock').addEventListener('click',()=>{
-  ses.del(K.unlock); store.del(K.remember);
+  ses.del(K.unlock); ses.del(SC); store.del(K.remember); store.del(LC); store.del(CKEY); APPCODE='';
   $('app').hidden=true; $('lock').hidden=false; $('remember').checked=false;
   $('err').textContent='비밀번호 4자리를 눌러 주세요'; code=''; paintDots();
 });
@@ -586,7 +562,7 @@ $('resetFav').addEventListener('click',()=>{ fav=DEF_FAV.slice(); store.set(K.fa
 addEventListener('hashchange',()=>{ if(!$('app').hidden)show(location.hash.slice(1)); });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!$('app').hidden)refresh(); });
 
-window.DAEUI={pass:PASS,icons:I,svg,esc,toast,
+window.DAEUI={get pass(){return APPCODE},api:API,icons:I,svg,esc,toast,
   set(cats,items){
     CATS=cats; const ok=new Set(cats.map(c=>c.id));
     ITEMS=items.filter(x=>ok.has(x.cat)); byId=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
@@ -594,7 +570,20 @@ window.DAEUI={pass:PASS,icons:I,svg,esc,toast,
     recent=recent.filter(r=>byId[r.id]);
     if(!$('app').hidden)refresh();
   }};
-if(isUnlocked())openApp();
+function relock(msg){
+  ses.del(K.unlock); ses.del(SC); store.del(K.remember); store.del(LC); store.del(CKEY); APPCODE='';
+  $('app').hidden=true; $('lock').hidden=false; code=''; paintDots(); $('err').textContent=msg||'비밀번호 4자리를 눌러 주세요';
+}
+(function boot(){
+  const c=ses.get(SC)||store.get(LC,null);
+  if(!(c&&isUnlocked()))return;
+  APPCODE=c;
+  const cache=store.get(CKEY,null);
+  if(cache&&cache.cats&&cache.cats.length){ window.DAEUI.set(cache.cats,cache.items); openApp(); }
+  else $('err').textContent='확인하는 중…';
+  askMenu(c).then(d=>{ applyMenu(d); if($('app').hidden)openApp(); })
+    .catch(e=>{ if(e==='code')relock('비밀번호가 바뀌었어요. 새 비밀번호를 눌러 주세요'); else if($('app').hidden)$('err').textContent='인터넷 연결을 확인해 주세요'; });
+})();
 }
 </script>
 <script src="menu.js"></script>
