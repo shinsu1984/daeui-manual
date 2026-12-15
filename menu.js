@@ -61,6 +61,7 @@ css.textContent=
 '.mg-ics button[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}.mg-ics .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'+
 '.mg-err{color:#D0342C;font-size:14px;min-height:20px;margin-top:8px}.mg-sp{height:14px}'+
 'html{scrollbar-gutter:stable}'+
+'.mg-note{font-size:15.5px}.mg-cat b{font-size:17px}.mg-row .t b{font-size:18px}.mg-row .t small{font-size:15px}.mg-btn{font-size:16px}.mg-btn.sm{font-size:15px}.mg-form label{font-size:16px}.mg-form .h{font-size:14.5px}.mg-form input,.mg-form select{font-size:17px}.mg-err{font-size:15.5px}.mg-top h1{font-size:24px}'+
 '@media (min-width:900px){.mg{overflow-y:scroll}}'+
 '@media (min-width:900px){.mg-in{max-width:960px;padding-left:20px;padding-right:20px}}';
 document.head.appendChild(css);

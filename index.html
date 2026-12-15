@@ -279,6 +279,35 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<style id="bigtext">
+/* 글씨 크기 키움 (50~60대 선생님도 편하게) */
+.today{font-size:16.5px}.brandrow{font-size:16px}
+.sbtn,.search input{font-size:17px}
+.wk-head span{font-size:15px}.wk-head b{font-size:19px}
+.wb{font-size:16.5px}
+.sec-h h2{font-size:21px}.sec-h a{font-size:16px}
+.qt{font-size:15px}
+.cat b{font-size:17px}.cat small{font-size:14.5px}
+.tx b{font-size:18px}
+.tx small{font-size:15px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+.pill{font-size:14px}
+.empty{font-size:16.5px}.empty b{font-size:17.5px}
+.warn{font-size:14.5px}
+.vt{font-size:30px}.vsub{font-size:16px}
+.chip{font-size:16px;height:44px}
+.gh{font-size:20px}.gh small{font-size:15.5px}
+.card h2{font-size:20px}.card p,.card li{font-size:16.5px}.os b{font-size:17px}
+.ver{font-size:14px}
+.tabs a{font-size:14px}
+.toast{font-size:16.5px}
+.lk p{font-size:16.5px}.lk .err{font-size:16px}.remember{font-size:16px}
+@media (min-width:900px){
+.tx b{font-size:19px}.tx small{font-size:15.5px}
+.qt{font-size:15.5px}.cat b{font-size:17.5px}
+.wb{font-size:17.5px}.vt{font-size:32px}
+.card p,.card li{font-size:17px}.tabs a{font-size:15px}
+}
+</style>
 <style>
 /* 가로 모드(화면 높이가 낮을 때) */
 @media (orientation:landscape) and (max-height:520px){
@@ -289,7 +318,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .pad{--kb:clamp(40px,13vh,58px);gap:8px 18px}.pad button{font-size:24px}
 .remember{min-height:36px}
 #app{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
-.tabs a{flex-direction:row;justify-content:center;gap:8px;padding:12px 0;font-size:13.5px}
+.tabs a{flex-direction:row;justify-content:center;gap:8px;padding:12px 0;font-size:14.5px}
 .toast{bottom:calc(70px + env(safe-area-inset-bottom))}
 .top{padding-top:calc(env(safe-area-inset-top) + 10px)}
 .bar{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:10px}
@@ -588,6 +617,6 @@ function relock(msg){
 })();
 }
 </script>
-<script src="menu.js?v=5"></script>
+<script src="menu.js?v=6"></script>
 </body>
 </html>
