@@ -59,7 +59,9 @@ css.textContent=
 '.mg-form .h{font-size:13px;color:var(--sub);line-height:1.45}'+
 '.mg-ics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.mg-ics button{aspect-ratio:1;border:2px solid transparent;border-radius:13px;background:var(--chip);display:grid;place-items:center;color:var(--ink);cursor:pointer}'+
 '.mg-ics button[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}.mg-ics .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'+
-'.mg-err{color:#D0342C;font-size:14px;min-height:20px;margin-top:8px}.mg-sp{height:14px}';
+'.mg-err{color:#D0342C;font-size:14px;min-height:20px;margin-top:8px}.mg-sp{height:14px}'+
+'html,.mg{scrollbar-gutter:stable}'+
+'@media (min-width:900px){.mg-in{max-width:960px;padding-left:20px;padding-right:20px}}';
 document.head.appendChild(css);
 
 var root=null;
