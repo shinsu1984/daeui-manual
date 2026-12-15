@@ -214,6 +214,13 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <section class="view" id="v-more" hidden>
   <div class="bar"><div class="bar-in"><h1 class="vt">더보기</h1></div></div>
   <div class="wrap">
+    <div class="list act" style="margin-top:4px">
+      <div class="row"><button type="button" class="go" id="relock"><span class="ic"><span data-i="lock"></span></span><span class="tx"><b>잠금 다시 걸기</b><small>다음에 열 때 비밀번호를 다시 물어요</small></span></button></div>
+      <div class="row"><button type="button" class="go" id="clearRecent"><span class="ic"><span data-i="trash"></span></span><span class="tx"><b>최근 기록 지우기</b><small>이 기기에 남은 열어본 기록만 지워요</small></span></button></div>
+      <div class="row"><button type="button" class="go" id="menuAdmin"><span class="ic"><span data-i="gear"></span></span><span class="tx"><b>메뉴 관리</b><small>메뉴를 추가·수정하고 구글 시트를 연결해요</small></span></button></div>
+      <div class="row"><button type="button" class="go" id="adminTool"><span class="ic"><span data-i="key"></span></span><span class="tx"><b>관리자 도구</b><small>앱 비밀번호 바꾸기 (관리자 번호 필요)</small></span></button></div>
+      <div class="row"><button type="button" class="go" id="resetFav"><span class="ic"><span data-i="reset"></span></span><span class="tx"><b>즐겨찾기 처음 상태로</b><small>기본 8개 메뉴로 되돌려요</small></span></button></div>
+    </div>
     <div class="card">
       <h2>휴대폰 홈 화면에 앱처럼 두기</h2>
       <p>한 번 추가해 두면 앱 아이콘처럼 바로 열려요.</p>
@@ -229,13 +236,6 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
         <li>‘액세스 권한 필요’가 뜨면 권한을 요청한 뒤 담당 선생님의 승인을 기다려 주세요.</li>
         <li>‘준비 중’ 표시가 있는 메뉴는 아직 링크가 연결되지 않은 항목이에요.</li>
       </ul>
-    </div>
-    <div class="list act" style="margin-top:16px">
-      <div class="row"><button type="button" class="go" id="relock"><span class="ic"><span data-i="lock"></span></span><span class="tx"><b>잠금 다시 걸기</b><small>다음에 열 때 비밀번호를 다시 물어요</small></span></button></div>
-      <div class="row"><button type="button" class="go" id="clearRecent"><span class="ic"><span data-i="trash"></span></span><span class="tx"><b>최근 기록 지우기</b><small>이 기기에 남은 열어본 기록만 지워요</small></span></button></div>
-      <div class="row"><button type="button" class="go" id="menuAdmin"><span class="ic"><span data-i="gear"></span></span><span class="tx"><b>메뉴 관리</b><small>메뉴를 추가·수정하고 구글 시트를 연결해요</small></span></button></div>
-      <div class="row"><button type="button" class="go" id="adminTool"><span class="ic"><span data-i="key"></span></span><span class="tx"><b>관리자 도구</b><small>앱 비밀번호 바꾸기 (관리자 번호 필요)</small></span></button></div>
-      <div class="row"><button type="button" class="go" id="resetFav"><span class="ic"><span data-i="reset"></span></span><span class="tx"><b>즐겨찾기 처음 상태로</b><small>기본 8개 메뉴로 되돌려요</small></span></button></div>
     </div>
     <p class="warn"><span data-i="warn"></span><span>포함된 개인정보와 기관정보 사적 이용 시 관련 법령에 의거 처벌 받으실 수 있으니 유념하시기 바랍니다.</span></p>
     <p class="ver">대의초등학교 학교 사용 설명서 · 2026 모바일 리뉴얼 시안</p>
@@ -523,6 +523,7 @@ document.addEventListener('click',e=>{
   if(!t)return;
   if(t.dataset.open){
     const id=t.dataset.open;
+    if(matchMedia('(min-width:900px) and (hover:hover)').matches){ t.target='_blank'; t.rel='noopener noreferrer'; }
     recent=[{id,t:Date.now()}].concat(recent.filter(r=>r.id!==id)).slice(0,10);
     store.set(K.recent,recent);
     setTimeout(refresh,400);
