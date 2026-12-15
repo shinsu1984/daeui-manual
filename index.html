@@ -262,8 +262,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .quick{grid-template-columns:repeat(8,minmax(0,1fr))}
 .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
 #allList .list,#recent .list{display:grid;grid-template-columns:1fr 1fr}
-#allList .row:nth-child(2),#recent .row:nth-child(2){border-top:0}
-#allList .row:nth-child(even),#recent .row:nth-child(even){box-shadow:inset 1px 0 0 var(--line)}
+#allList .list,#recent .list,#favList .list{display:grid;gap:12px;background:none;box-shadow:none;overflow:visible;border-radius:0}
+#allList .row,#recent .row,#favList .row{border:0;background:var(--card);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
 .os{grid-template-columns:1fr 1fr}
 .tabs{left:50%;right:auto;transform:translateX(-50%);width:520px;bottom:18px;border:1px solid var(--line);border-radius:30px;box-shadow:0 10px 30px rgba(20,24,30,.14);padding-bottom:0}
 .tabs a{padding:10px 0 9px}
